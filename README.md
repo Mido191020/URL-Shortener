@@ -1,79 +1,37 @@
 # URL Shortener
 
-A sleek and efficient URL shortening service built with **Node.js**, **Express**, and **MongoDB**. Transform long, unwieldy URLs into short, easy-to-share links with just a click.
+A small Express, Pug, and MongoDB application that stores long URLs and redirects short identifiers to their saved destinations.
 
-![URL Shortener Input](https://github.com/Mido191020/URL-Shortener/raw/main/Screenshot%202024-09-08%20172248.png)
-![URL Shortener Result](https://github.com/Mido191020/URL-Shortener/raw/main/Screenshot%202024-09-08%20172429.png)
+## Requirements
 
-## ✨ Features
+- Node.js and npm.
+- A MongoDB instance.
 
-- **Quick URL Shortening**: Instantly convert long URLs into concise, shareable links
-- **User-Friendly Interface**: Clean, intuitive design for effortless use
-- **Clipboard Integration**: One-click copying of shortened URLs
-- **Redirect Service**: Seamless redirection from short URLs to original destinations
-- **Unique URL Generation**: Ensures each shortened URL is unique
-- **Creation Tracking**: Logs the creation date of each shortened URL
-- **MVC Architecture**: Well-organized code structure following the Model-View-Controller pattern
+## Configure
 
-## 🛠️ Technologies Used
+Create a local `.env` file:
 
-### Frontend
-- **Pug**: Templating engine for dynamic view rendering
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/url_shortener
+PORT=3000
+PUBLIC_BASE_URL=http://localhost:3000
+```
 
-### Backend
-- **Node.js**: JavaScript runtime for server-side logic
-- **Express.js**: Web application framework for robust routing
-- **MongoDB**: NoSQL database for efficient URL data storage
-- **Mongoose**: Elegant MongoDB object modeling for Node.js
+`MONGODB_URI` is used by `db.js`. `PORT` is optional. Set `PUBLIC_BASE_URL` to the canonical public origin when deploying behind a domain or reverse proxy; if omitted, result links are relative and do not trust the incoming `Host` header. Keep database credentials out of version control.
 
-## 🚀 Installation and Setup
+## Run
 
-Get the URL Shortener up and running on your local machine:
+```sh
+npm install
+npm start
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Mido191020/URL-Shortener.git
-   ```
+Open `http://localhost:3000`. For automatic restarts during development, use `npm run dev`.
 
-2. **Navigate to the project directory**
-   ```bash
-   cd URL-Shortener
-   ```
+## Current behavior and limits
 
-3. **Install dependencies**
-   ```bash
-   npm install
-   ```
+- Short identifiers are generated from cryptographically random bytes and checked against stored identifiers.
+- Only `http:` and `https:` destination URLs are accepted.
+- The repository does not currently define an automated test script or rate limiting.
 
-4. **Set up MongoDB**
-   - Create a `.env` file in the root directory
-   - Add your MongoDB URI:
-     ```
-     MONGODB_URI=your_mongodb_uri_here
-     ```
-
-5. **Start the server**
-   ```bash
-   npm start
-   ```
-
-6. **Access the application**
-   Open your browser and visit `http://localhost:3000`
-
-## 💡 Usage
-
-1. Enter a long URL in the input field on the home page
-2. Click the "Shorten URL" button
-3. Copy the generated short URL from the results page
-4. Share and use your shortened URL!
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how you can help:
-
-1. Fork the repository
-2. Create a new feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add an amazing feature'`)
-4. Push to your branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
+The application is an educational project and should be reviewed and configured before public deployment.
