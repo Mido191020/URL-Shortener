@@ -1,10 +1,34 @@
 const crypto = require('crypto');
 const Url = require('../models/Urlmodel');
 
+function getPublicBaseUrl(req) {
+    const configured = process.env.PUBLIC_BASE_URL;
+    if (configured) {
+        try {
+            const parsed = new URL(configured);
+            if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                return parsed.origin;
+            }
+        } catch (err) {
+            // Ignore malformed configuration and use a host-independent relative URL.
+        }
+    }
+    return '';
+}
+
 // Helper to validate the URL
 function isValidUrl(longUrl) {
     try {
-        new URL(longUrl); // URL constructor throws an error if the URL is invalid
+        if (typeof longUrl !== 'string') {
+            return false;
+        }
+        const parsed = new URL(longUrl);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+            return false;
+        }
+        if (!parsed.hostname) {
+            return false;
+        }
         return true;
     } catch (err) {
         return false;
@@ -89,7 +113,7 @@ exports.ShortURL = async (req, res) => {
         const shortId = await getShortUrlHelper(longUrl);
 
         // Construct the full shortened URL
-        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        const baseUrl = getPublicBaseUrl(req);
         const shortUrl = `${baseUrl}/${shortId}`;
 
         // Render the result page
@@ -144,6 +168,6 @@ exports.Redirect = async (req, res) => {
 // Controller to display the short URL on the result page
 exports.DisplayShortURL = async (req, res) => {
     const shortUrl = req.params.shortUrl;
-    const fullShortUrl = `${req.protocol}://${req.get('host')}/${shortUrl}`;
+    const fullShortUrl = `${getPublicBaseUrl(req)}/${shortUrl}`;
     res.render('result', { shortUrl: fullShortUrl });
 };
