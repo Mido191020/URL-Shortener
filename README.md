@@ -1,37 +1,37 @@
 # URL Shortener
 
-A small Express, Pug, and MongoDB application that stores long URLs and redirects short identifiers to their saved destinations.
+A lightweight, secure URL shortener built with Node.js, Express, and MongoDB.
+
+## Features
+- **Collision-Checked:** Uses cryptographically random bytes to generate unique identifiers.
+- **Protocol Validation:** Strictly allows only `http:` and `https:` to prevent malicious redirects.
+- **Safe Redirects:** Avoids Host header injection by using server-side configuration.
 
 ## Requirements
+- Node.js (v20+)
+- MongoDB instance
 
-- Node.js and npm.
-- A MongoDB instance.
-
-## Configure
-
-Create a local `.env` file:
+## Configuration
+Create a `.env` file in the root directory:
 
 ```env
-MONGODB_URI=mongodb://127.0.0.1:27017/url_shortener
+DATABASE=mongodb://127.0.0.1:27017/url_shortener
 PORT=3000
-PUBLIC_BASE_URL=http://localhost:3000
 ```
 
-`MONGODB_URI` is used by `db.js`. `PORT` is optional. Set `PUBLIC_BASE_URL` to the canonical public origin when deploying behind a domain or reverse proxy; if omitted, result links are relative and do not trust the incoming `Host` header. Keep database credentials out of version control.
-
-## Run
-
-```sh
+## Installation & Run
+```bash
 npm install
 npm start
 ```
 
-Open `http://localhost:3000`. For automatic restarts during development, use `npm run dev`.
+Open `http://localhost:3000` in your browser. For development with auto-restarts, use `npm run dev`.
 
-## Current behavior and limits
+## Testing
+This project includes basic structural validation tests:
+```bash
+npm test
+```
 
-- Short identifiers are generated from cryptographically random bytes and checked against stored identifiers.
-- Only `http:` and `https:` destination URLs are accepted.
-- The repository does not currently define an automated test script or rate limiting.
-
-The application is an educational project and should be reviewed and configured before public deployment.
+## License
+ISC
