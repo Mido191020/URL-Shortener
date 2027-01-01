@@ -1,14 +1,15 @@
 {
-  "name": "mido",
+  "name": "url-shortener",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "RESTful Node.js/Express URL shortener with collision-checked codes, protocol validation, and safe redirects.",
+  "main": "bin/www",
   "scripts": {
     "start": "node bin/www",
-    "dev": "nodemon bin/www"
+    "dev": "nodemon bin/www",
+    "test": "node --test tests/*.test.js"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "Ahmed Tarek",
+  "license": "MIT",
   "dependencies": {
     "body-parser": "^1.20.2",
     "cookie-parser": "^1.4.6",
